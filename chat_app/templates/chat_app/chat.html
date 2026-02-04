@@ -9,77 +9,95 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', Arial, sans-serif;
         }
         
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #0d1117;
+            color: #c9d1d9;
             min-height: 100vh;
-            padding: 20px;
-            color: #333;
         }
         
         .container {
             max-width: 800px;
             margin: 0 auto;
-            background-color: #333;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            overflow: hidden;
+            padding: 20px;
         }
         
         .header {
-            background: linear-gradient(to left, #4a6fa5, #6a93cb);
-            color: white;
-            padding: 20px;
             text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #30363d;
         }
         
         .header h1 {
-            font-size: 24px;
-            margin-bottom: 5px;
+            color: #58a6ff;
+            margin-bottom: 10px;
         }
         
-        .header p {
-            opacity: 0.9;
+        .admin-link {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #238636;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            text-decoration: none;
             font-size: 14px;
+            transition: 0.2s;
         }
         
-        .chat-container {
-            display: flex;
-            flex-direction: column;
-            height: 70vh;
+        .admin-link:hover {
+            background: #2ea043;
         }
         
         .messages {
-            flex: 1;
-            overflow-y: auto;
+            background: #161b22;
+            border-radius: 10px;
             padding: 20px;
-            background-color: #333;
+            height: 500px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            border: 1px solid #30363d;
         }
         
         .message {
-            background-color: white;
-            border-radius: 10px;
+            background: #21262d;
             padding: 12px 15px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            border-right: 4px solid #4a6fa5;
-            animation: fadeIn 0.3s ease;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #238636;
+            position: relative;
         }
         
         .message-time {
-            font-size: 11px;
-            color: #777;
+            font-size: 12px;
+            color: #8b949e;
             margin-top: 5px;
-            text-align: left;
-            direction: rtl;
         }
         
-        .input-container {
-            padding: 20px;
-            background-color: white;
-            border-top: 1px solid #414141;
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #da3633;
+            color: white;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        
+        .delete-btn:hover {
+            background: #f85149;
+        }
+        
+        .input-area {
             display: flex;
             gap: 10px;
         }
@@ -87,184 +105,107 @@
         input {
             flex: 1;
             padding: 12px 15px;
-            border: 2px solid #333;
-            border-radius: 8px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            color: #c9d1d9;
             font-size: 16px;
-            transition: border 0.3s;
-            text-align: left;
         }
         
         input:focus {
             outline: none;
-            border-color: #4a6fa5;
+            border-color: #58a6ff;
         }
         
         button {
-            background: linear-gradient(to left, #4a6fa5, #6a93cb);
+            background: #238636;
             color: white;
             border: none;
             padding: 12px 25px;
-            border-radius: 8px;
-            font-size: 16px;
+            border-radius: 6px;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            font-size: 16px;
+            transition: 0.2s;
         }
         
         button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(74, 111, 165, 0.3);
+            background: #2ea043;
         }
         
-        .info-box {
-            background-color: #c0c0c0;
-            border-radius: 8px;
-            padding: 15px;
-            margin: 15px 20px;
-            border-right: 4px solid #4a6fa5;
+        .clear-btn {
+            background: #da3633;
         }
         
-        .info-title {
-            font-weight: bold;
-            color: #4a6fa5;
-            margin-bottom: 5px;
+        .clear-btn:hover {
+            background: #f85149;
         }
         
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .info {
+            background: #1f6feb;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
         }
         
+        /* Scrollbar */
         .messages::-webkit-scrollbar {
-            width: 6px;
+            width: 8px;
         }
         
         .messages::-webkit-scrollbar-track {
-            background: #333;
-            border-radius: 10px;
+            background: #0d1117;
         }
         
         .messages::-webkit-scrollbar-thumb {
-            background: #333;
-            border-radius: 10px;
+            background: #30363d;
+            border-radius: 4px;
         }
         
         .messages::-webkit-scrollbar-thumb:hover {
-            background: #333;
-        }
-        
-        @media (max-width: 768px) {
-            .container {
-                margin: 10px;
-            }
-            
-            .chat-container {
-                height: 60vh;
-            }
+            background: #484f58;
         }
     </style>
 </head>
 <body>
+    {% if user.is_superuser %}
+    <a href="{% url 'admin_panel' %}" class="admin-link">Admin Panel</a>
+    <a href="/admin/" class="admin-link" style="right: 120px;">Django Admin</a>
+    {% endif %}
+    
     <div class="container">
         <div class="header">
             <h1>Chatboxi</h1>
-            <p>Send the message to be displayed.</p>
+            <p>Send a message. It will be saved and displayed.</p>
         </div>
         
-        <div class="info-box">
-            <div class="info-title">How it worked</div>
-            <div>1. Enter your message in the box below.</div>
-            <div>2. The message is stored in the Django database.</div>
-            <div>3. The saved message is displayed.</div>
+        <div class="info">
+            Messages will be saved in database.
         </div>
         
-        <div class="chat-container">
-            <div class="messages" id="messagesContainer">
-                {% for message in messages %}
-                <div class="message">
-                    {{ message.text }}
-                    <div class="message-time">{{ message.created_at|date:"Y/m/d H:i:s" }}</div>
-                </div>
-                {% empty %}
-                <div style="text-align: center; padding: 40px; color: #777;">
-                   Message Box is Empty!
-                </div>
-                {% endfor %}
+        <div class="messages" id="messagesBox">
+            {% for msg in messages %}
+            <div class="message" id="msg-{{ msg.id }}">
+                <button class="delete-btn" onclick="deleteMsg({{ msg.id }})">X</button>
+                {{ msg.text }}
+                <div class="message-time">{{ msg.created_at|date:"Y-m-d H:i" }}</div>
             </div>
-            
-            <div class="input-container">
-                <input 
-                    type="text" 
-                    id="messageInput" 
-                    placeholder="Message ..." 
-                    autocomplete="off"
-                >
-                <button onclick="sendMessage()">⩥</button>
+            {% empty %}
+            <div style="text-align: center; padding: 50px; color: #8b949e;">
+                No messages yet. Send the first message!
             </div>
+            {% endfor %}
+        </div>
+        
+        <div class="input-area">
+            <input type="text" id="messageInput" placeholder="Type your message..." autocomplete="off">
+            <button onclick="sendMsg()">Send ➡️</button>
+            <button onclick="clearAll()" class="clear-btn">Clear All 🗑️</button>
         </div>
     </div>
-    
+
     <script>
-        async function sendMessage() {
-            const input = document.getElementById('messageInput');
-            const message = input.value.trim();
-            
-            if (!message) {
-                alert('Please Send Message First');
-                return;
-            }
-            
-            input.disabled = true;
-            
-            try {
-                const response = await fetch('/send/', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRFToken': getCookie('csrftoken')
-                    },
-                    body: JSON.stringify({ message: message })
-                });
-                
-                const data = await response.json();
-                
-                if (data.status === 'success') {
-                    const messagesContainer = document.getElementById('messagesContainer');
-                    
-                    if (messagesContainer.children.length === 1 && 
-                        messagesContainer.children[0].style.textAlign === 'center') {
-                        messagesContainer.innerHTML = '';
-                    }
-                    
-                    const messageDiv = document.createElement('div');
-                    messageDiv.className = 'message';
-                    messageDiv.innerHTML = `
-                        ${data.message}
-                        <div class="message-time">${data.created_at}</div>
-                    `;
-                    
-                    messagesContainer.prepend(messageDiv);
-                    input.value = '';
-                    
-                    messagesContainer.scrollTop = 0;
-                } else {
-                    alert('Error: ' + data.message);
-                }
-                
-            } catch (error) {
-                alert('Error While Sending Message');
-                console.error(error);
-            } finally {
-                input.disabled = false;
-                input.focus();
-            }
-        }
-        
-        document.getElementById('messageInput').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                sendMessage();
-            }
-        });
-        
+        // Get CSRF token
         function getCookie(name) {
             let cookieValue = null;
             if (document.cookie && document.cookie !== '') {
@@ -280,6 +221,98 @@
             return cookieValue;
         }
         
+        // Send message
+        async function sendMsg() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            
+            if (!text) return;
+            
+            try {
+                const response = await fetch('/send/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: JSON.stringify({ message: text })
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'ok') {
+                    const messagesBox = document.getElementById('messagesBox');
+                    
+                    // Remove empty message text
+                    if (messagesBox.children.length === 1 && 
+                        messagesBox.children[0].style.textAlign === 'center') {
+                        messagesBox.innerHTML = '';
+                    }
+                    
+                    // Add new message
+                    const msgDiv = document.createElement('div');
+                    msgDiv.className = 'message';
+                    msgDiv.id = 'msg-' + data.id;
+                    msgDiv.innerHTML = `
+                        <button class="delete-btn" onclick="deleteMsg(${data.id})">X</button>
+                        ${data.message}
+                        <div class="message-time">${data.time}</div>
+                    `;
+                    
+                    messagesBox.prepend(msgDiv);
+                    input.value = '';
+                    input.focus();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        
+        // Delete message
+        async function deleteMsg(msgId) {
+            if (!confirm('Delete this message?')) return;
+            
+            try {
+                await fetch(`/delete/${msgId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': getCookie('csrftoken')
+                    }
+                });
+                
+                document.getElementById('msg-' + msgId).remove();
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        
+        // Clear all messages
+        async function clearAll() {
+            if (!confirm('Delete ALL messages?')) return;
+            
+            try {
+                const messages = document.querySelectorAll('.message');
+                for (const msg of messages) {
+                    const msgId = msg.id.replace('msg-', '');
+                    await fetch(`/delete/${msgId}/`, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': getCookie('csrftoken')
+                        }
+                    });
+                    msg.remove();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        
+        // Enter key to send
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMsg();
+        });
+        
+        // Focus input on load
         window.onload = function() {
             document.getElementById('messageInput').focus();
         };
