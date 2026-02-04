@@ -31,6 +31,7 @@ def send_message(request):
                     'status': 'success',
                     'message': text,
                     'id': msg.id,
+                    'time': msg.created_at.strftime('%H:%M'),
                     'created_at': msg.created_at.strftime('%H:%M')
                 })
             else:

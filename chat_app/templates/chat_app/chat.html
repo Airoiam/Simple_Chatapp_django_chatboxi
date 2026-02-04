@@ -36,23 +36,6 @@
             margin-bottom: 10px;
         }
         
-        .admin-link {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: #238636;
-            color: white;
-            padding: 8px 15px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 14px;
-            transition: 0.2s;
-        }
-        
-        .admin-link:hover {
-            background: #2ea043;
-        }
-        
         .messages {
             background: #161b22;
             border-radius: 10px;
@@ -65,36 +48,46 @@
         
         .message {
             background: #21262d;
-            padding: 12px 15px;
-            margin-bottom: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
             border-radius: 8px;
             border-left: 4px solid #238636;
             position: relative;
+            min-height: 70px;
+        }
+        
+        .message-text {
+            margin-right: 35px;
+            word-break: break-word;
         }
         
         .message-time {
             font-size: 12px;
             color: #8b949e;
-            margin-top: 5px;
+            margin-top: 8px;
         }
         
         .delete-btn {
             position: absolute;
-            top: 10px;
-            right: 10px;
+            top: 15px;
+            right: 15px;
             background: #da3633;
             color: white;
             border: none;
-            width: 25px;
-            height: 25px;
+            width: 28px;
+            height: 28px;
             border-radius: 4px;
             cursor: pointer;
             font-size: 14px;
             transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         
         .delete-btn:hover {
             background: #f85149;
+            transform: scale(1.1);
         }
         
         .input-area {
@@ -115,6 +108,7 @@
         input:focus {
             outline: none;
             border-color: #58a6ff;
+            box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.2);
         }
         
         button {
@@ -126,6 +120,7 @@
             cursor: pointer;
             font-size: 16px;
             transition: 0.2s;
+            font-weight: 500;
         }
         
         button:hover {
@@ -140,58 +135,39 @@
             background: #f85149;
         }
         
-        .info {
-            background: #1f6feb;
-            padding: 10px;
-            border-radius: 6px;
-            margin-bottom: 20px;
-            font-size: 14px;
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #8b949e;
+            font-style: italic;
         }
         
-        /* Scrollbar */
-        .messages::-webkit-scrollbar {
-            width: 8px;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
-        .messages::-webkit-scrollbar-track {
-            background: #0d1117;
-        }
-        
-        .messages::-webkit-scrollbar-thumb {
-            background: #30363d;
-            border-radius: 4px;
-        }
-        
-        .messages::-webkit-scrollbar-thumb:hover {
-            background: #484f58;
+        .message {
+            animation: fadeIn 0.3s ease;
         }
     </style>
 </head>
 <body>
-    {% if user.is_superuser %}
-    <a href="{% url 'admin_panel' %}" class="admin-link">Admin Panel</a>
-    <a href="/admin/" class="admin-link" style="right: 120px;">Django Admin</a>
-    {% endif %}
-    
     <div class="container">
         <div class="header">
             <h1>Chatboxi</h1>
-            <p>Send a message. It will be saved and displayed.</p>
-        </div>
-        
-        <div class="info">
-            Messages will be saved in database.
+            <p>Messages are saved in database</p>
         </div>
         
         <div class="messages" id="messagesBox">
             {% for msg in messages %}
             <div class="message" id="msg-{{ msg.id }}">
-                <button class="delete-btn" onclick="deleteMsg({{ msg.id }})">X</button>
-                {{ msg.text }}
+                <div class="message-text">{{ msg.text }}</div>
                 <div class="message-time">{{ msg.created_at|date:"Y-m-d H:i" }}</div>
+                <button class="delete-btn">X</button>
             </div>
             {% empty %}
-            <div style="text-align: center; padding: 50px; color: #8b949e;">
+            <div class="empty-state">
                 No messages yet. Send the first message!
             </div>
             {% endfor %}
@@ -221,12 +197,25 @@
             return cookieValue;
         }
         
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('delete-btn')) {
+                const msgElement = event.target.closest('.message');
+                const msgId = msgElement.id.replace('msg-', '');
+                deleteMsg(msgId);
+            }
+        });
+        
         // Send message
         async function sendMsg() {
             const input = document.getElementById('messageInput');
             const text = input.value.trim();
             
-            if (!text) return;
+            if (!text) {
+                alert('Please enter a message');
+                return;
+            }
+            
+            input.disabled = true;
             
             try {
                 const response = await fetch('/send/', {
@@ -239,32 +228,38 @@
                 });
                 
                 const data = await response.json();
+                console.log('Response:', data);
                 
-                if (data.status === 'ok') {
+                if (data.status === 'success' || data.status === 'ok') {
                     const messagesBox = document.getElementById('messagesBox');
                     
-                    // Remove empty message text
-                    if (messagesBox.children.length === 1 && 
-                        messagesBox.children[0].style.textAlign === 'center') {
+                    if (messagesBox.querySelector('.empty-state')) {
                         messagesBox.innerHTML = '';
                     }
                     
-                    // Add new message
                     const msgDiv = document.createElement('div');
                     msgDiv.className = 'message';
                     msgDiv.id = 'msg-' + data.id;
                     msgDiv.innerHTML = `
-                        <button class="delete-btn" onclick="deleteMsg(${data.id})">X</button>
-                        ${data.message}
-                        <div class="message-time">${data.time}</div>
+                        <div class="message-text">${data.message}</div>
+                        <div class="message-time">${data.created_at || data.time || 'Just now'}</div>
+                        <button class="delete-btn">X</button>
                     `;
                     
-                    messagesBox.prepend(msgDiv);
+                    messagesBox.insertBefore(msgDiv, messagesBox.firstChild);
                     input.value = '';
-                    input.focus();
+                    
+                    messagesBox.scrollTop = 0;
+                } else {
+                    alert('Error: ' + (data.message || 'Unknown error'));
                 }
+                
             } catch (error) {
                 console.error('Error:', error);
+                alert('Network error. Please try again.');
+            } finally {
+                input.disabled = false;
+                input.focus();
             }
         }
         
@@ -273,16 +268,37 @@
             if (!confirm('Delete this message?')) return;
             
             try {
-                await fetch(`/delete/${msgId}/`, {
+                const response = await fetch(`/delete/${msgId}/`, {
                     method: 'POST',
                     headers: {
                         'X-CSRFToken': getCookie('csrftoken')
                     }
                 });
                 
-                document.getElementById('msg-' + msgId).remove();
+                const data = await response.json();
+                
+                if (data.status === 'ok' || data.status === 'success') {
+                    const msgElement = document.getElementById('msg-' + msgId);
+                    if (msgElement) {
+                        msgElement.style.opacity = '0';
+                        msgElement.style.transform = 'translateX(20px)';
+                        setTimeout(() => {
+                            msgElement.remove();
+                            
+                            const messagesBox = document.getElementById('messagesBox');
+                            if (messagesBox.children.length === 0) {
+                                messagesBox.innerHTML = `
+                                    <div class="empty-state">
+                                        No messages yet. Send the first message!
+                                    </div>
+                                `;
+                            }
+                        }, 300);
+                    }
+                }
             } catch (error) {
                 console.error('Error:', error);
+                alert('Error deleting message');
             }
         }
         
@@ -300,19 +316,24 @@
                             'X-CSRFToken': getCookie('csrftoken')
                         }
                     });
-                    msg.remove();
                 }
+                
+                const messagesBox = document.getElementById('messagesBox');
+                messagesBox.innerHTML = `
+                    <div class="empty-state">
+                        No messages yet. Send the first message!
+                    </div>
+                `;
+                
             } catch (error) {
                 console.error('Error:', error);
             }
         }
         
-        // Enter key to send
         document.getElementById('messageInput').addEventListener('keypress', function(e) {
             if (e.key === 'Enter') sendMsg();
         });
         
-        // Focus input on load
         window.onload = function() {
             document.getElementById('messageInput').focus();
         };
